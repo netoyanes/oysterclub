@@ -1,0 +1,95 @@
+# EL OYSTER CLUB · Menú en línea
+
+Menú digital **mobile-first** de El Oyster Club, marisquería de tres costas
+(Atlántico europeo · Mar de Cortés · Pacífico californiano). Pensado para
+escanearse por código QR en mesa.
+
+Arquitectura **modular y desplegable por etapas**: los datos viven separados de
+la presentación, así que activar una sección nueva es cambiar un `estado` o
+pegar datos — sin tocar el diseño.
+
+## Estructura del proyecto
+
+```
+index.html            Estructura de la página (sin datos de menú).
+assets/menu-data.js   ÚNICA FUENTE DE VERDAD. Todo el menú vive aquí.
+assets/app.js         Renderizador. Lee los datos y construye la página.
+assets/styles.css     Estilos (estética marina, serif de alto contraste).
+```
+
+> **Regla de oro:** nunca escribas precios ni platillos en el HTML. Todo cambio
+> de contenido se hace en `assets/menu-data.js`.
+
+## Cómo ver el menú
+
+Abre `index.html` en un navegador (o sírvelo con cualquier servidor estático,
+p. ej. `python3 -m http.server`). No requiere build ni dependencias.
+
+### Vista previa de horarios y días (para validar sin esperar)
+
+- `index.html?preview=sabado` — simula que hoy es sábado (Especial de Sábado).
+- `index.html?preview=domingo` — simula que hoy es domingo (Especial de Domingo).
+- `index.html?hora=14:30` — simula esa hora (útil para banners por horario).
+
+## Modelo de datos
+
+### Estados (`estado`) — aplican a secciones e ítems
+
+| Estado         | Efecto                                                        |
+|----------------|--------------------------------------------------------------|
+| `activo`       | Se muestra al público.                                       |
+| `proximamente` | Muestra el nombre de la sección + etiqueta "Próximamente".   |
+| `oculto`       | No se renderiza en absoluto (los datos se conservan).        |
+
+### Esquema de un ítem
+
+```js
+{
+  nombre: "…",
+  descripcion: "…",           // opcional
+  precio: 220,                // número, o "Precio de mercado", o "Según selección"
+  unidad: "copa",             // copa | pieza/pza | 100 g | platillo
+  volumen_ml: 160,            // opcional (cocteles, cervezas)
+  origen: "Mar de Cortés",    // opcional
+  etiquetas: ["crudo"],       // crudo | para compartir | picante | sin alcohol
+  estado: "activo"
+}
+```
+
+### Add-ons (preparaciones para conchas)
+
+Modificadores con **sobreprecio** que se suman al costo de cada concha. Viven en
+`seccion.addons.items` con el campo `sobreprecio` (número → `+$X`, o cadena como
+`"Según selección"`).
+
+### Banners programables
+
+En `MENU.banners`. Se controlan por día (`dias`: `0`=Dom … `6`=Sáb; `[]`=todos)
+y por horario (`hora_inicio` / `hora_fin`, formato `"HH:MM"`). Si
+`siempre_visible` es `true`, el banner se anuncia todo el día aunque esté fuera
+de la franja.
+
+### Secciones programables por día
+
+Una sección con `dias_visibles` (p. ej. `[6]` para sábado, `[0]` para domingo)
+solo aparece esos días, aun estando `activo`. Así funcionan **Especial de
+Sábado** y **Especial de Domingo**.
+
+## Flujo de actualización (protocolo del operador)
+
+1. **Activar una sección** → cambia su `estado` a `"activo"`.
+2. **Agregar platillos** → pega los ítems en `grupos[].items` respetando el esquema.
+3. **Cambiar un precio** → modifica solo el valor `precio` del ítem.
+4. **Ocultar algo un fin de semana** → cambia su `estado` a `"oculto"` (nunca
+   borres datos; ocultar ≠ eliminar).
+5. Antes de publicar, revisa el **resumen de cambios**.
+6. Nunca inventes platillos, precios, descripciones ni orígenes.
+
+## Estado actual (Etapa 1 · soft opening)
+
+- **Activas:** `Bebidas` y `La Barra de Conchas` (menú corto: ostión, almeja,
+  callo de hacha + preparaciones).
+- **Banner activo:** Happy Hour de ostiones (todos los días, 1–6 PM).
+- **Ocultas (listas para activar):** Especiales de la Casa, Barra Fría, Barra
+  Caliente, Club Sandwiches, Platos para Botanear, Especial de Sábado, Especial
+  de Domingo, Para Terminar.

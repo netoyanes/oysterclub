@@ -1,0 +1,323 @@
+/* ============================================================================
+   EL OYSTER CLUB · ESTILOS
+   Mobile-first · estética marina · tipografía serif de alto contraste.
+   ========================================================================== */
+
+:root {
+  --azul-profundo: #0f2a38;   /* Atlántico nocturno */
+  --azul-medio:    #1c4a5e;
+  --verde-mar:     #2f6b6b;
+  --arena:         #f4efe6;   /* fondo claro */
+  --arena-2:       #fbf8f2;
+  --tinta:         #14232b;   /* texto principal */
+  --tinta-suave:   #4a5c64;
+  --linea:         #d8cdb8;
+  --dorado:        #b98a3e;   /* acento cálido / precios */
+  --coral:         #c25a3c;   /* acento banner / picante */
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --ancho: 640px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--arena);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 84px; /* deja aire bajo la nav pegajosa */
+}
+
+/* --- Cabecera --------------------------------------------------------- */
+.cabecera {
+  background:
+    radial-gradient(120% 90% at 50% -10%, var(--azul-medio) 0%, var(--azul-profundo) 60%);
+  color: var(--arena-2);
+  text-align: center;
+  padding: 2.6rem 1.25rem 2.2rem;
+  border-bottom: 3px solid var(--dorado);
+}
+.cabecera__inner { max-width: var(--ancho); margin: 0 auto; }
+.cabecera__marca {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 8vw, 3.1rem);
+  letter-spacing: 0.06em;
+  margin: 0;
+  line-height: 1.05;
+}
+.cabecera__lema {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+  color: var(--dorado);
+  margin: 0.5rem 0 0.75rem;
+}
+.cabecera__costas {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cdd8dd;
+  margin: 0;
+}
+
+/* --- Banners --------------------------------------------------------- */
+.banners { max-width: var(--ancho); margin: 0 auto; padding: 0 1rem; }
+.banner {
+  margin: 1rem 0 0;
+  background: linear-gradient(100deg, var(--coral), #a8492f);
+  color: #fff5ee;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(194, 90, 60, 0.22);
+}
+.banner__titulo {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+}
+.banner__texto {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+  margin-top: 0.15rem;
+}
+
+/* --- Navegación (tabs / anclas) -------------------------------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 1rem;
+  margin-top: 1rem;
+  background: rgba(244, 239, 230, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav__link {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.nav__link--activo {
+  color: var(--arena-2);
+  background: var(--azul-profundo);
+  border-color: var(--azul-profundo);
+}
+.nav__link--proximamente { opacity: 0.55; font-style: italic; }
+
+/* --- Contenedor del menú --------------------------------------------- */
+.menu { max-width: var(--ancho); margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+
+/* --- Secciones ------------------------------------------------------- */
+.seccion { padding-top: 1.5rem; margin-top: 1.5rem; }
+.seccion:first-child { margin-top: 0.5rem; }
+.seccion__head { margin-bottom: 1.25rem; }
+.seccion__titulo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
+  color: var(--azul-profundo);
+  margin: 0;
+  line-height: 1.1;
+  display: inline-block;
+}
+.seccion__titulo::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 2px;
+  background: var(--dorado);
+  margin-top: 0.5rem;
+}
+.seccion__subtitulo {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--tinta-suave);
+  margin: 0.6rem 0 0;
+  max-width: 52ch;
+}
+.badge-proximamente {
+  display: inline-block;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-mar);
+  border: 1px solid var(--verde-mar);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+/* --- Grupos y subgrupos ---------------------------------------------- */
+.grupo { margin-top: 1.75rem; }
+.grupo__titulo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--verde-mar);
+  letter-spacing: 0.03em;
+  margin: 0 0 0.15rem;
+  text-transform: uppercase;
+}
+.grupo__nota {
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  font-style: italic;
+  margin: 0 0 0.75rem;
+}
+.grupo__nota--destacada {
+  background: var(--arena-2);
+  border-left: 3px solid var(--dorado);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0 8px 8px 0;
+  font-style: normal;
+}
+.subgrupo__titulo {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin: 1.4rem 0 0.4rem;
+}
+
+/* --- Ítems ----------------------------------------------------------- */
+.items { list-style: none; margin: 0; padding: 0; }
+.item { padding: 0.75rem 0; border-bottom: 1px dashed var(--linea); }
+.item:last-child { border-bottom: none; }
+
+.item__head { display: flex; align-items: baseline; gap: 0.35rem; }
+.item__nombre-wrap { flex: 0 1 auto; min-width: 0; }
+.item__nombre {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.18rem;
+  color: var(--tinta);
+}
+.item__detalle {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+.item__puntos {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--linea);
+  transform: translateY(-3px);
+  min-width: 1rem;
+}
+.item__precio {
+  flex: 0 0 auto;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.18rem;
+  color: var(--dorado);
+  white-space: nowrap;
+}
+.item__precio--addon { color: var(--verde-mar); }
+
+.item__desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  line-height: 1.45;
+  max-width: 60ch;
+}
+.item__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.item__origen {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul-medio);
+  font-weight: 600;
+}
+
+/* --- Etiquetas ------------------------------------------------------- */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.etiqueta {
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-weight: 600;
+}
+.etiqueta--crudo           { color: var(--azul-medio); }
+.etiqueta--para-compartir  { color: var(--verde-mar); }
+.etiqueta--picante         { color: var(--coral); }
+.etiqueta--sin-alcohol     { color: #5a7d4a; }
+
+/* --- Add-ons --------------------------------------------------------- */
+.addons { margin-top: 0.5rem; }
+.item--addon .item__nombre { font-size: 1.08rem; }
+
+/* --- Pie de página --------------------------------------------------- */
+.pie {
+  background: var(--azul-profundo);
+  color: #c6d2d7;
+  padding: 2rem 1.25rem 2.5rem;
+  text-align: center;
+  border-top: 3px solid var(--dorado);
+}
+.pie__aviso {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+.pie__firma {
+  font-family: var(--serif);
+  letter-spacing: 0.2em;
+  font-size: 0.9rem;
+  color: var(--dorado);
+  margin: 1.25rem 0 0;
+}
+
+/* --- Escritorio: se mantiene angosto y centrado, como una carta ------ */
+@media (min-width: 720px) {
+  .menu { padding-top: 2.5rem; }
+  .seccion { padding-top: 2rem; }
+}
