@@ -25,6 +25,18 @@ assets/styles.css     Estilos (estética marina, serif de alto contraste).
 Abre `index.html` en un navegador (o sírvelo con cualquier servidor estático,
 p. ej. `python3 -m http.server`). No requiere build ni dependencias.
 
+## Despliegue en Vercel
+
+Sitio 100 % estático: no hay build ni variables de entorno. Al conectar el repo,
+Vercel detecta "Other" y sirve `index.html` desde la raíz.
+
+- **Framework Preset:** Other · **Build Command:** (vacío) · **Output Directory:** `.`
+- `vercel.json` fuerza `Cache-Control: must-revalidate`, así que cuando el
+  operador edita un precio en `assets/menu-data.js` y hace push, el cambio se ve
+  al recargar (sin caché pegajoso).
+- Cada push a la rama de producción despliega automáticamente; cada PR genera un
+  *Preview Deployment* con su propia URL para validar antes de mergear.
+
 ### Vista previa de horarios y días (para validar sin esperar)
 
 - `index.html?preview=sabado` — simula que hoy es sábado (Especial de Sábado).
