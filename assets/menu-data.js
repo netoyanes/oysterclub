@@ -384,9 +384,34 @@ const MENU = {
       id: "especial-de-sabado",
       nombre: "Especial de Sábado",
       subtitulo: null,
-      estado: "oculto",
+      estado: "activo",
       dias_visibles: [6],   // solo visible los sábados cuando esté activa
-      grupos: []
+      /* Contenido tomado tal cual de la media carta impresa (sin precios). */
+      grupos: [
+        {
+          nombre: "Ostiones",
+          estilo: "lista",   // renglones centrados y espaciados, como la carta
+          items: [
+            { nombre: "Aguachile verde", precio: null, estado: "activo" },
+            { nombre: "Maracuyá",        precio: null, estado: "activo" },
+            { nombre: "Habanero",        precio: null, estado: "activo" },
+            { nombre: "Mignonette",      precio: null, estado: "activo" },
+            { nombre: "Rasurado",        precio: null, estado: "activo" },
+            { nombre: "Natural",         precio: null, estado: "activo" }
+          ]
+        },
+        {
+          nombre: null,
+          centrado: true,
+          items: [
+            { nombre: "Shot de camarón con ostion",   precio: null, estado: "activo" },
+            { nombre: "Camarones ajillo agridulce",   precio: null, estado: "activo" },
+            { nombre: "Crudo de kampachi",            precio: null, estado: "activo" },
+            { nombre: "Crudo de callo",               precio: null, estado: "activo" },
+            { nombre: "Taco de jaiba",                precio: null, estado: "activo" }
+          ]
+        }
+      ]
     },
     {
       id: "especial-de-domingo",

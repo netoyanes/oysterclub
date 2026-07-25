@@ -101,7 +101,8 @@
   }
 
   function renderItem(item) {
-    const li = crear("li", "item");
+    const sinPrecio = item.precio == null;
+    const li = crear("li", "item" + (sinPrecio ? " item--sinprecio" : ""));
 
     const encabezado = crear("div", "item__head");
     const nombreWrap = crear("div", "item__nombre-wrap");
@@ -112,10 +113,11 @@
 
     encabezado.appendChild(nombreWrap);
 
-    const puntos = crear("span", "item__puntos");
-    encabezado.appendChild(puntos);
-
-    encabezado.appendChild(crear("span", "item__precio", formatearPrecio(item.precio)));
+    // Ítems tipo carta impresa (sin precio) no llevan puntos ni importe.
+    if (!sinPrecio) {
+      encabezado.appendChild(crear("span", "item__puntos"));
+      encabezado.appendChild(crear("span", "item__precio", formatearPrecio(item.precio)));
+    }
     li.appendChild(encabezado);
 
     if (item.descripcion) {
@@ -151,8 +153,8 @@
     return li;
   }
 
-  function renderItems(items) {
-    const ul = crear("ul", "items");
+  function renderItems(items, claseExtra) {
+    const ul = crear("ul", "items" + (claseExtra ? " " + claseExtra : ""));
     items.filter(itemVisible).forEach((it) => ul.appendChild(renderItem(it)));
     return ul;
   }
@@ -160,18 +162,20 @@
   function renderGrupo(grupo) {
     const frag = document.createDocumentFragment();
 
-    // Título del grupo (Destilados, Licores, Cervezas...).
-    const titulo = crear("h3", "grupo__titulo", grupo.nombre);
-    frag.appendChild(titulo);
+    // Título del grupo (Destilados, Licores, Cervezas...). Opcional.
+    if (grupo.nombre) frag.appendChild(crear("h3", "grupo__titulo", grupo.nombre));
     if (grupo.nota) frag.appendChild(crear("p", "grupo__nota", grupo.nota));
+
+    // estilo "lista": renglones centrados y espaciados (carta impresa).
+    const claseItems = grupo.estilo === "lista" ? "items--lista" : null;
 
     if (Array.isArray(grupo.subgrupos) && grupo.subgrupos.length) {
       grupo.subgrupos.forEach((sg) => {
         frag.appendChild(crear("h4", "subgrupo__titulo", sg.nombre));
-        frag.appendChild(renderItems(sg.items || []));
+        frag.appendChild(renderItems(sg.items || [], claseItems));
       });
     } else {
-      frag.appendChild(renderItems(grupo.items || []));
+      frag.appendChild(renderItems(grupo.items || [], claseItems));
     }
     return frag;
   }
@@ -206,7 +210,7 @@
     section.appendChild(head);
 
     (seccion.grupos || []).forEach((g) => {
-      const wrap = crear("div", "grupo");
+      const wrap = crear("div", "grupo" + (g.estilo === "lista" || g.centrado ? " grupo--centrado" : ""));
       wrap.appendChild(renderGrupo(g));
       section.appendChild(wrap);
     });
@@ -253,7 +257,7 @@
   /* ---- Cabecera, banners y pie -------------------------------------- */
 
   function renderCabecera(r) {
-    document.getElementById("marca").textContent = r.nombre;
+    // El logotipo (#marca) es una imagen estática; no se sobrescribe.
     document.getElementById("lema").textContent = r.lema;
     document.getElementById("costas").textContent = r.costas.join(" · ");
   }
