@@ -14,7 +14,19 @@
      "oculto"        -> no se renderiza en absoluto.
 
    Precio: número (220), cadena de mercado ("Precio de mercado") o
-           cadena libre ("Según selección"). Para add-ons se usa `sobreprecio`.
+           cadena libre ("Según selección"). `precio_copa` para vinos por copa.
+           `precio: null` = ítem sin precio publicado (estilo carta impresa).
+
+   Presentación por grupo (diseño "carta digital de bebidas"):
+     estilo:            "display" (nombre grande + precio debajo)
+                        "leader"  (renglón compacto con línea al precio)
+                        "lista"   (renglones espaciados, estilo carta impresa)
+                        (sin estilo = renglón clásico con puntos y precio a la
+                         derecha; lo usan las secciones de comida)
+     titulo_estilo:     "etiqueta" (versalitas espaciadas) | omitir (título grande)
+     alineacion:        "izquierda" | "derecha" | "alternada" (ítems)
+     alineacion_titulo: "izquierda" | "derecha" | "centro" (por defecto centro)
+     nota_pie / precio: renglones finales del grupo (p. ej. Los Oyster Shots)
    ========================================================================== */
 
 const MENU = {
@@ -39,42 +51,38 @@ const MENU = {
      `dias`: 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb.
               [] o null = todos los días.
      `hora_inicio` / `hora_fin`: formato "HH:MM" 24h. null = todo el día.
-     `siempre_visible`: true = se muestra aunque esté fuera de horario
-              (útil para anunciar el Happy Hour todo el día). Si es false,
-              solo aparece dentro de la franja horaria configurada.
+     `siempre_visible`: true = se muestra aunque esté fuera de horario.
      ------------------------------------------------------------------------ */
   banners: [
     {
+      id: "happy-hour-bebidas",
+      titulo: "Happy Hour • 3:00 P.M. - 6:00 P.M.",
+      texto: "2 x 1 en Martinis & Oyster Marys",
+      dias: [],
+      hora_inicio: "15:00",
+      hora_fin: "18:00",
+      siempre_visible: true,
+      estado: "activo"
+    },
+    {
       id: "happy-hour-ostiones",
-      titulo: "HAPPY HOUR DE OSTIONES",
+      titulo: "Happy Hour de Ostiones",
       texto: "Todos los días · 1 PM a 6 PM · Ostiones al natural $30 pza",
-      dias: [],                 // todos los días
+      dias: [],
       hora_inicio: "13:00",
       hora_fin: "18:00",
-      siempre_visible: true,    // se anuncia todo el día durante el soft opening
+      siempre_visible: true,
       estado: "activo"
     }
   ],
 
   /* --------------------------------------------------------------------------
      SECCIONES
-     ------------------------------------------------------------------------
-     Cada sección: { id, nombre, subtitulo, estado, dias_visibles?, grupos,
-                     addons?, notas? }
-
-     `dias_visibles`: (opcional) arreglo de días [0..6] en los que la sección
-        puede mostrarse. Fuera de esos días queda oculta aunque su estado sea
-        "activo". Se usa para ESPECIAL DE SÁBADO / DOMINGO. null = sin restricción.
-
-     Esquema de cada ítem:
-       { nombre, descripcion, precio, unidad, volumen_ml, origen,
-         etiquetas: [ "crudo" | "para compartir" | "picante" | "sin alcohol" ],
-         estado }
      ------------------------------------------------------------------------ */
   secciones: [
 
     /* ====================================================================
-       BEBIDAS  (activa)
+       BEBIDAS  (activa) — contenido tal cual la carta digital de bebidas
        ==================================================================== */
     {
       id: "bebidas",
@@ -84,130 +92,241 @@ const MENU = {
       dias_visibles: null,
       grupos: [
 
-        /* --- DESTILADOS (por copeo) --------------------------------- */
+        /* --- LOS OYSTER SHOTS --------------------------------------- */
         {
-          nombre: "Destilados",
-          nota: "Precio por copeo.",
-          subgrupos: [
-            {
-              nombre: "Mezcal",
-              items: [
-                { nombre: "400 Conejos Espadín", precio: 220, unidad: "copa", estado: "activo" },
-                { nombre: "Amarás Espadín",       precio: 260, unidad: "copa", estado: "activo" },
-                { nombre: "Montelobos",           precio: 260, unidad: "copa", estado: "activo" },
-                { nombre: "Ojo de Tigre",         precio: 230, unidad: "copa", estado: "activo" }
-              ]
-            },
-            {
-              nombre: "Tequila",
-              items: [
-                { nombre: "Dobel Diamante",    precio: 220, unidad: "copa", estado: "activo" },
-                { nombre: "Don Julio 70",      precio: 270, unidad: "copa", estado: "activo" },
-                { nombre: "7 Leguas Blanco",   precio: 190, unidad: "copa", estado: "activo" },
-                { nombre: "7 Leguas Reposado", precio: 210, unidad: "copa", estado: "activo" }
-              ]
-            },
-            {
-              nombre: "Ron",
-              items: [
-                { nombre: "Bacardí Blanco",     precio: 160, unidad: "copa", estado: "activo" },
-                { nombre: "Matusalem Platino",  precio: 170, unidad: "copa", estado: "activo" },
-                { nombre: "Havana 7",           precio: 190, unidad: "copa", estado: "activo" },
-                { nombre: "Zacapa 23",          precio: 210, unidad: "copa", estado: "activo" }
-              ]
-            },
-            {
-              nombre: "Ginebra",
-              items: [
-                { nombre: "Bombay Sapphire",       precio: 190, unidad: "copa", estado: "activo" },
-                { nombre: "Tanqueray London Dry",  precio: 210, unidad: "copa", estado: "activo" },
-                { nombre: "Hendrick's",            precio: 240, unidad: "copa", estado: "activo" }
-              ]
-            },
-            {
-              nombre: "Whisky",
-              items: [
-                { nombre: "Black Label",     precio: 230, unidad: "copa", estado: "activo" },
-                { nombre: "Bulleit",         precio: 200, unidad: "copa", estado: "activo" },
-                { nombre: "Jack Daniel's",   precio: 210, unidad: "copa", estado: "activo" },
-                { nombre: "Chivas 12",       precio: 230, unidad: "copa", estado: "activo" }
-              ]
-            },
-            {
-              nombre: "Vodka",
-              items: [
-                { nombre: "Stolichnaya",  precio: 170, unidad: "copa", estado: "activo" },
-                { nombre: "Grey Goose",   precio: 220, unidad: "copa", estado: "activo" }
-              ]
-            }
-          ]
+          nombre: "Los Oyster Shots",
+          alineacion_titulo: "centro",
+          estilo: "lista",
+          alineacion: "izquierda",
+          items: [
+            { nombre: "Shot de Oyster Mary",  precio: null, estado: "activo" },
+            { nombre: "Shot de Espumoso",     precio: null, estado: "activo" },
+            { nombre: "Shot de Arrecife MC",  precio: null, estado: "activo" }
+          ],
+          nota_pie: "Acompañados de tres piezas de ostion",
+          precio: 330
         },
 
-        /* --- LICORES (por copeo) ------------------------------------ */
+        /* --- COCTELERÍA SIGNATURE ----------------------------------- */
         {
-          nombre: "Licores",
-          nota: "Precio por copeo.",
+          nombre: "Coctelería Signature",
+          titulo_estilo: "etiqueta",
+          estilo: "display",
+          alineacion: "izquierda",
           items: [
-            { nombre: "Fernet Branca",  precio: 180, unidad: "copa", estado: "activo" },
-            { nombre: "Licor 43",       precio: 180, unidad: "copa", estado: "activo" },
-            { nombre: "Bailey's",       precio: 180, unidad: "copa", estado: "activo" },
-            { nombre: "Sambuca Negro",  precio: 180, unidad: "copa", estado: "activo" },
-            { nombre: "Strega",         precio: 190, unidad: "copa", estado: "activo" },
-            { nombre: "Campari",        precio: 170, unidad: "copa", estado: "activo" },
-            { nombre: "Aperol",         precio: 170, unidad: "copa", estado: "activo" }
-          ]
-        },
-
-        /* --- CERVEZAS (355 ml) -------------------------------------- */
-        {
-          nombre: "Cervezas",
-          items: [
-            { nombre: "Modelo Especial", precio: 120, volumen_ml: 355, estado: "activo" },
-            { nombre: "Negra Modelo",    precio: 120, volumen_ml: 355, estado: "activo" },
-            { nombre: "Corona",          precio: 110, volumen_ml: 355, estado: "activo" },
-            { nombre: "Victoria",        precio: 110, volumen_ml: 355, estado: "activo" },
-            { nombre: "Pacífico",        precio: 110, volumen_ml: 355, estado: "activo" }
-          ]
-        },
-
-        /* --- SPRITZ ------------------------------------------------- */
-        {
-          nombre: "Spritz",
-          items: [
-            { nombre: "St. Germain Spritz", precio: 280, volumen_ml: 160, descripcion: "Licor St. Germain, prosecco y soda", estado: "activo" },
-            { nombre: "Aperol Spritz",      precio: 260, volumen_ml: 160, descripcion: "Licor Aperol, prosecco y soda", estado: "activo" },
-            { nombre: "Mezcal Spritz",      precio: 260, volumen_ml: 160, descripcion: "Mezcal, syrup de toronja, prosecco y soda", estado: "activo" }
+            { nombre: "Oyster Mary",    precio: 220, descripcion: "Jugo de tomate preparado con vodka", estado: "activo" },
+            { nombre: "Mar Verde",      precio: 260, descripcion: "Syrup de eucalipto, chartreuse verde y tequileño blanco", estado: "activo" },
+            { nombre: "Shiso Martini",  precio: 260, descripcion: "Vodka de shiso, vermut seco y aceite de shiso", estado: "activo" },
+            { nombre: "Marea Blanca",   precio: 260, descripcion: "Vodka de ruibarbo, lychee, prosecco y syrup de cardamomo - romero", estado: "activo" },
+            { nombre: "Arrecife MC",    precio: 260, descripcion: "Tequileño blanco, pepino y syrup de chile con limón amarillo", estado: "activo" },
+            { nombre: "Pepino Martini", precio: 260, descripcion: "Vodka, vermut seco, pepino, albahaca y limón", estado: "activo" }
           ]
         },
 
         /* --- COCTELERÍA CLÁSICA ------------------------------------- */
         {
-          nombre: "Coctelería clásica",
+          nombre: "Coctelería Clásica",
+          titulo_estilo: "etiqueta",
+          estilo: "display",
+          alineacion: "izquierda",
           items: [
-            { nombre: "Mezcalita Clásica",    precio: 240, volumen_ml: 110, estado: "activo" },
-            { nombre: "Mezcalita Black",      precio: 240, volumen_ml: 110, estado: "activo" },
-            { nombre: "Mezcalitas Sabores",   precio: 240, volumen_ml: 110, descripcion: "Maracuyá, jamaica, pepino, toronja, tamarindo", estado: "activo" },
-            { nombre: "Margarita Clásica",    precio: 230, volumen_ml: 110, descripcion: "Tequileño Blanco", estado: "activo" },
-            { nombre: "Margaritas Sabores",   precio: 230, volumen_ml: 110, descripcion: "Maracuyá, jamaica, pepino, toronja, tamarindo", estado: "activo" },
-            { nombre: "Cosmopolitan",         precio: 250, volumen_ml: 120, estado: "activo" },
-            { nombre: "Martini's",            precio: 270, volumen_ml: 90,  descripcion: "Gin o vodka · sucio o seco", estado: "activo" },
-            { nombre: "Espresso Martini",     precio: 260, volumen_ml: 140, estado: "activo" },
-            { nombre: "Negroni",              precio: 260, volumen_ml: 90,  estado: "activo" },
-            { nombre: "Mezcal Negroni",       precio: 260, volumen_ml: 110, estado: "activo" },
-            { nombre: "Old Fashioned",        precio: 260, volumen_ml: 90,  estado: "activo" },
-            { nombre: "Carajillo Clásico",    precio: 240, volumen_ml: 90,  estado: "activo" },
-            { nombre: "Naked and Famous",     precio: 280, volumen_ml: 120, estado: "activo" }
+            { nombre: "Mezcalita",        precio: 240, volumen_ml: 110, estado: "activo" },
+            { nombre: "Margarita",        precio: 230, volumen_ml: 110, estado: "activo" },
+            { nombre: "Cosmopolitan",     precio: 250, volumen_ml: 120, estado: "activo" },
+            { nombre: "Martini",          precio: 270, volumen_ml: 90,  estado: "activo" },
+            { nombre: "Espresso Martini", precio: 260, volumen_ml: 140, estado: "activo" },
+            { nombre: "Negroni",          precio: 260, volumen_ml: 90,  estado: "activo" },
+            { nombre: "Mezcal Negroni",   precio: 260, volumen_ml: 110, estado: "activo" },
+            { nombre: "Old Fashioned",    precio: 260, volumen_ml: 90,  estado: "activo" },
+            { nombre: "Naked & Famous",   precio: 280, volumen_ml: 120, estado: "activo" },
+            { nombre: "Carajillo",        precio: 240, volumen_ml: 90,  estado: "activo" }
+          ]
+        },
+        {
+          nombre: null,
+          estilo: "display",
+          alineacion: "derecha",
+          items: [
+            { nombre: "St-Germain Spritz", precio: 280, volumen_ml: 160, estado: "activo" },
+            { nombre: "Aperol Spritz",     precio: 260, volumen_ml: 160, estado: "activo" },
+            { nombre: "Mezcal Spritz",     precio: 260, volumen_ml: 160, estado: "activo" }
           ]
         },
 
-        /* --- SIN ALCOHOL -------------------------------------------- */
+        /* --- MEZCAL & TEQUILA ---------------------------------------- */
         {
-          nombre: "Sin alcohol",
+          nombre: "Mezcal & Tequila",
+          titulo_estilo: "etiqueta",
+          estilo: "display",
+          alineacion: "izquierda",
           items: [
-            { nombre: "Lemonade",     precio: 120, descripcion: "Maracuyá / Pepino / Jamaica", etiquetas: ["sin alcohol"], estado: "activo" },
+            { nombre: "400 Conejos",    precio: 220, unidad: "copa", estado: "activo" },
+            { nombre: "Amarás Espadín", precio: 260, unidad: "copa", estado: "activo" },
+            { nombre: "Montelobos",     precio: 260, unidad: "copa", estado: "activo" },
+            { nombre: "Ojo de Tigre",   precio: 230, unidad: "copa", estado: "activo" }
+          ]
+        },
+        {
+          nombre: null,
+          estilo: "display",
+          alineacion: "derecha",
+          items: [
+            { nombre: "Dobel Diamante",    precio: 220, unidad: "copa", estado: "activo" },
+            { nombre: "Don Julio 70",      precio: 270, unidad: "copa", estado: "activo" },
+            { nombre: "7 Leguas Blanco",   precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "7 Leguas Reposado", precio: 210, unidad: "copa", estado: "activo" },
+            { nombre: "Tequileño",         precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "1800 Cristalino",   precio: 220, unidad: "copa", estado: "activo" },
+            { nombre: "Siete Machos",      precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "Velvique",          precio: 290, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- RON ------------------------------------------------------ */
+        {
+          nombre: "Ron",
+          titulo_estilo: "etiqueta",
+          alineacion_titulo: "izquierda",
+          estilo: "display",
+          alineacion: "izquierda",
+          items: [
+            { nombre: "Bacardí Blanco",    precio: 160, unidad: "copa", estado: "activo" },
+            { nombre: "Matusalem Platino", precio: 170, unidad: "copa", estado: "activo" },
+            { nombre: "Havana 7",          precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "Zacapa 23",         precio: 240, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- GINEBRA -------------------------------------------------- */
+        {
+          nombre: "Ginebra",
+          titulo_estilo: "etiqueta",
+          alineacion_titulo: "derecha",
+          estilo: "display",
+          alineacion: "derecha",
+          items: [
+            { nombre: "Bombay Sapphire", precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "Tanqueray",       precio: 210, unidad: "copa", estado: "activo" },
+            { nombre: "Hendrick's",      precio: 240, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- WHISKY --------------------------------------------------- */
+        {
+          nombre: "Whisky",
+          titulo_estilo: "etiqueta",
+          alineacion_titulo: "izquierda",
+          estilo: "display",
+          alineacion: "izquierda",
+          items: [
+            { nombre: "Johnnie Walker Black Label", precio: 230, unidad: "copa", estado: "activo" },
+            { nombre: "Bulleit",                    precio: 200, unidad: "copa", estado: "activo" },
+            { nombre: "Jack Daniel's",              precio: 210, unidad: "copa", estado: "activo" },
+            { nombre: "Chivas 12",                  precio: 230, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- VODKA ---------------------------------------------------- */
+        {
+          nombre: "Vodka",
+          titulo_estilo: "etiqueta",
+          alineacion_titulo: "derecha",
+          estilo: "display",
+          alineacion: "derecha",
+          items: [
+            { nombre: "Stoli",      precio: 170, unidad: "copa", estado: "activo" },
+            { nombre: "Grey Goose", precio: 220, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- LICORES -------------------------------------------------- */
+        {
+          nombre: "Licores",
+          titulo_estilo: "etiqueta",
+          alineacion_titulo: "izquierda",
+          estilo: "display",
+          alineacion: "izquierda",
+          items: [
+            { nombre: "Fernet Branca", precio: 180, unidad: "copa", estado: "activo" },
+            { nombre: "Licor 43",      precio: 180, unidad: "copa", estado: "activo" },
+            { nombre: "Baileys",       precio: 180, unidad: "copa", estado: "activo" },
+            { nombre: "Sambuca Negro", precio: 180, unidad: "copa", estado: "activo" },
+            { nombre: "Strega",        precio: 190, unidad: "copa", estado: "activo" },
+            { nombre: "Campari",       precio: 170, unidad: "copa", estado: "activo" },
+            { nombre: "Aperol",        precio: 170, unidad: "copa", estado: "activo" }
+          ]
+        },
+
+        /* --- VINOS ---------------------------------------------------- */
+        {
+          nombre: "Vinos",
+          titulo_estilo: "etiqueta",
+          estilo: "display",
+          alineacion: "alternada",
+          items: [
+            { nombre: "Casa Madero 3V",        precio: 1450, estado: "activo" },
+            { nombre: "Chenin Blanc Orgánico", precio: 1100, precio_copa: 220, estado: "activo" },
+            { nombre: "Monte Xanic Chenin",    precio: 1450, estado: "activo" },
+            { nombre: "Monteviña Blanco",      precio: 890,  precio_copa: 180, estado: "activo" },
+            { nombre: "Casa Madero Rosado",    precio: 1100, estado: "activo" },
+            { nombre: "Casa Madero 2V",        precio: 1200, precio_copa: 230, estado: "activo" },
+            { nombre: "Freakshow Petit",       precio: 1790, estado: "activo" },
+            { nombre: "Casa Madero Shiraz",    precio: 1200, precio_copa: 230, estado: "activo" },
+            { nombre: "Edad Moderna Blanco",   precio: 1630, estado: "activo" },
+            { nombre: "Hito Rosé",             precio: 920,  precio_copa: 190, estado: "activo" }
+          ]
+        },
+
+        /* --- CERVEZA -------------------------------------------------- */
+        {
+          nombre: "Cerveza",
+          alineacion_titulo: "izquierda",
+          estilo: "leader",
+          items: [
+            { nombre: "Corona",           precio: 110, volumen_ml: 355, estado: "activo" },
+            { nombre: "Victoria",         precio: 110, volumen_ml: 355, estado: "activo" },
+            { nombre: "Pacífico Ballena", precio: 220, estado: "activo" },
+            { nombre: "Miller High Life", precio: 220, estado: "activo" }
+          ]
+        },
+
+        /* --- SIN ALCOHOL ---------------------------------------------- */
+        {
+          nombre: "Sin Alcohol",
+          alineacion_titulo: "izquierda",
+          estilo: "leader",
+          items: [
+            { nombre: "Limonada",     precio: 120, etiquetas: ["sin alcohol"], estado: "activo" },
             { nombre: "Agua Mineral", precio: 80,  volumen_ml: 355, etiquetas: ["sin alcohol"], estado: "activo" },
             { nombre: "Refresco",     precio: 80,  volumen_ml: 355, etiquetas: ["sin alcohol"], estado: "activo" },
-            { nombre: "Agua Natural", precio: 60,  volumen_ml: 355, etiquetas: ["sin alcohol"], estado: "activo" }
+            { nombre: "Agua Natural", precio: 70,  volumen_ml: 355, etiquetas: ["sin alcohol"], estado: "activo" }
+          ]
+        },
+
+        /* --- CAFÉ ------------------------------------------------------ */
+        {
+          nombre: "Café",
+          alineacion_titulo: "izquierda",
+          estilo: "leader",
+          items: [
+            { nombre: "Americano", precio: 70, estado: "activo" },
+            { nombre: "Espresso",  precio: 70, estado: "activo" },
+            { nombre: "Latte",     precio: 80, estado: "activo" }
+          ]
+        },
+
+        /* --- FUERA DE CARTA (ocultos, nunca se borran) ----------------- */
+        {
+          nombre: "Fuera de carta",
+          estilo: "leader",
+          items: [
+            { nombre: "Modelo Especial",    precio: 120, volumen_ml: 355, estado: "oculto" },
+            { nombre: "Negra Modelo",       precio: 120, volumen_ml: 355, estado: "oculto" },
+            { nombre: "Pacífico",           precio: 110, volumen_ml: 355, estado: "oculto" },
+            { nombre: "Mezcalita Black",    precio: 240, volumen_ml: 110, estado: "oculto" },
+            { nombre: "Mezcalitas Sabores", precio: 240, volumen_ml: 110, descripcion: "Maracuyá, jamaica, pepino, toronja, tamarindo", estado: "oculto" },
+            { nombre: "Margaritas Sabores", precio: 230, volumen_ml: 110, descripcion: "Maracuyá, jamaica, pepino, toronja, tamarindo", estado: "oculto" },
+            { nombre: "Lemonade",           precio: 120, descripcion: "Maracuyá / Pepino / Jamaica", estado: "oculto" }
           ]
         }
       ]
@@ -335,9 +454,8 @@ const MENU = {
     },
 
     /* ====================================================================
-       SECCIONES FUTURAS — creadas desde el día uno, en "oculto".
+       SECCIONES FUTURAS — creadas desde el día uno.
        Activar = pegar sus `grupos`/`items` y cambiar `estado` a "activo".
-       Cero cambios de código o diseño.
        ==================================================================== */
 
     {

@@ -14,11 +14,11 @@ pegar datos — sin tocar el diseño.
 index.html            Estructura de la página (sin datos de menú).
 assets/menu-data.js   ÚNICA FUENTE DE VERDAD. Todo el menú vive aquí.
 assets/app.js         Renderizador. Lee los datos y construye la página.
-assets/styles.css     Estilos (identidad de marca: azul #4b76c3 sobre marfil).
+assets/styles.css     Estilos (carta digital: azul cielo #8bb8e6, tinta #231f20).
 assets/logo.svg       Logotipo vectorial (extraído de la carta impresa).
 assets/favicon.svg    La "O" en espiral del logotipo.
 assets/fonts.css      @font-face de las fuentes auto-hospedadas.
-assets/fonts/         Oswald · Cormorant Garamond · Inter (woff2, subset latin).
+assets/fonts/         Oswald · Cutive Mono · Cormorant · Inter (woff2, latin).
 ```
 
 > **Regla de oro:** nunca escribas precios ni platillos en el HTML. Todo cambio
@@ -106,7 +106,8 @@ Sábado** y **Especial de Domingo**.
 - **Activas:** `Bebidas`, `La Barra de Conchas` (menú corto: ostión, almeja,
   callo de hacha + preparaciones) y `Especial de Sábado` (solo visible los
   sábados; contenido tomado tal cual de la media carta impresa, sin precios).
-- **Banner activo:** Happy Hour de ostiones (todos los días, 1–6 PM).
+- **Banners activos:** Happy Hour 2x1 en Martinis & Oyster Marys (3–6 PM) y
+  Happy Hour de ostiones (1–6 PM).
 - **Ocultas (listas para activar):** Especiales de la Casa, Barra Fría, Barra
   Caliente, Club Sandwiches, Platos para Botanear, Especial de Domingo,
   Para Terminar.
@@ -117,3 +118,15 @@ Sábado** y **Especial de Domingo**.
 (estilo carta impresa). Se usa en el Especial de Sábado porque la carta física
 no publica precios. Un grupo con `estilo: "lista"` se renderiza como renglones
 espaciados y centrados (p. ej. las preparaciones de ostiones del especial).
+
+### Estilos de presentación por grupo (diseño "carta digital")
+
+- `estilo: "display"` — nombre grande condensado con descripción y precio
+  debajo (coctelería, destilados, vinos). `precio_copa` agrega "• Copa $X".
+- `estilo: "leader"` — renglón compacto con línea corrida hasta el precio
+  (cerveza, sin alcohol, café).
+- `estilo: "lista"` — renglones espaciados sin precio (Oyster Shots, especiales).
+- `alineacion`: `"izquierda"` / `"derecha"` / `"alternada"` (vinos) y
+  `alineacion_titulo` controlan la maqueta como en el PDF de bebidas.
+- El grupo "Fuera de carta" de Bebidas guarda ítems retirados en `oculto`
+  (nunca se borra nada).

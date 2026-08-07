@@ -3,6 +3,12 @@
    ----------------------------------------------------------------------------
    Solo presentación. Lee `MENU` (menu-data.js) y construye el DOM.
    No contiene datos de menú ni precios "quemados".
+
+   Estilos de grupo (ver menu-data.js):
+     "display" -> nombre grande, descripción y precio debajo (carta digital).
+     "leader"  -> renglón compacto con línea corrida hasta el precio.
+     "lista"   -> renglones espaciados sin precio (carta impresa).
+     (defecto) -> renglón clásico: nombre + puntos + precio a la derecha.
    ========================================================================== */
 
 (function () {
@@ -43,6 +49,15 @@
     return precio; // "Precio de mercado", "Según selección", etc.
   }
 
+  // Línea de precio de un ítem, con copa si existe: "$1,100 • Copa $220".
+  function lineaPrecio(item) {
+    let linea = formatearPrecio(item.precio);
+    if (item.precio_copa != null) {
+      linea += " • Copa " + formatearPrecio(item.precio_copa);
+    }
+    return linea;
+  }
+
   function formatearSobreprecio(valor) {
     if (typeof valor === "number") return "+$" + valor.toLocaleString("es-MX");
     return valor;
@@ -67,7 +82,6 @@
 
   function seccionVisible(seccion, ctx) {
     if (seccion.estado === "oculto") return false;
-    // Restricción por día (Especial de Sábado / Domingo).
     if (Array.isArray(seccion.dias_visibles) && seccion.dias_visibles.length) {
       if (!seccion.dias_visibles.includes(ctx.dia)) return false;
     }
@@ -78,6 +92,14 @@
     return item.estado !== "oculto";
   }
 
+  function grupoVisible(grupo) {
+    const propios = (grupo.items || []).filter(itemVisible).length > 0;
+    const enSubgrupos = (grupo.subgrupos || []).some(
+      (sg) => (sg.items || []).filter(itemVisible).length > 0
+    );
+    return propios || enSubgrupos || grupo.nota_pie != null;
+  }
+
   function bannerVisible(banner, ctx) {
     if (banner.estado !== "activo") return false;
     if (Array.isArray(banner.dias) && banner.dias.length) {
@@ -86,7 +108,7 @@
     if (banner.siempre_visible) return true;
     const ini = aMinutos(banner.hora_inicio);
     const fin = aMinutos(banner.hora_fin);
-    if (ini == null || fin == null) return true; // todo el día
+    if (ini == null || fin == null) return true;
     return ctx.minutos >= ini && ctx.minutos < fin;
   }
 
@@ -100,7 +122,26 @@
     return cont;
   }
 
-  function renderItem(item) {
+  // Estilo "display": nombre grande, descripción y precio debajo.
+  function renderItemDisplay(item) {
+    const li = crear("li", "item item--display");
+    li.appendChild(crear("span", "display__nombre", item.nombre));
+    if (item.descripcion) li.appendChild(crear("p", "display__desc", item.descripcion));
+    if (item.precio != null) li.appendChild(crear("span", "display__precio", lineaPrecio(item)));
+    return li;
+  }
+
+  // Estilo "leader": renglón compacto con línea corrida hasta el precio.
+  function renderItemLeader(item) {
+    const li = crear("li", "item item--leader");
+    li.appendChild(crear("span", "leader__nombre", item.nombre));
+    li.appendChild(crear("span", "leader__linea"));
+    if (item.precio != null) li.appendChild(crear("span", "leader__precio", lineaPrecio(item)));
+    return li;
+  }
+
+  // Renglón clásico: nombre + puntos + precio a la derecha (secciones de comida).
+  function renderItemClasico(item) {
     const sinPrecio = item.precio == null;
     const li = crear("li", "item" + (sinPrecio ? " item--sinprecio" : ""));
 
@@ -113,10 +154,9 @@
 
     encabezado.appendChild(nombreWrap);
 
-    // Ítems tipo carta impresa (sin precio) no llevan puntos ni importe.
     if (!sinPrecio) {
       encabezado.appendChild(crear("span", "item__puntos"));
-      encabezado.appendChild(crear("span", "item__precio", formatearPrecio(item.precio)));
+      encabezado.appendChild(crear("span", "item__precio", lineaPrecio(item)));
     }
     li.appendChild(encabezado);
 
@@ -130,6 +170,12 @@
     if (pie.childNodes.length) li.appendChild(pie);
 
     return li;
+  }
+
+  function renderItem(item, estilo) {
+    if (estilo === "display") return renderItemDisplay(item);
+    if (estilo === "leader") return renderItemLeader(item);
+    return renderItemClasico(item); // "lista" usa el clásico sin precio + CSS
   }
 
   function renderAddon(addon) {
@@ -153,36 +199,57 @@
     return li;
   }
 
-  function renderItems(items, claseExtra) {
-    const ul = crear("ul", "items" + (claseExtra ? " " + claseExtra : ""));
-    items.filter(itemVisible).forEach((it) => ul.appendChild(renderItem(it)));
+  function renderItems(items, estilo) {
+    const clase = "items" + (estilo === "lista" ? " items--lista" : "");
+    const ul = crear("ul", clase);
+    items.filter(itemVisible).forEach((it) => ul.appendChild(renderItem(it, estilo)));
     return ul;
+  }
+
+  function claseAlineacion(alineacion) {
+    if (alineacion === "derecha") return "grupo--der";
+    if (alineacion === "alternada") return "grupo--alt";
+    if (alineacion === "izquierda") return "grupo--izq";
+    return "";
+  }
+
+  function claseAlineacionTitulo(grupo) {
+    const a = grupo.alineacion_titulo || "centro";
+    return "titulo--" + (a === "izquierda" ? "izq" : a === "derecha" ? "der" : "centro");
   }
 
   function renderGrupo(grupo) {
     const frag = document.createDocumentFragment();
 
-    // Título del grupo (Destilados, Licores, Cervezas...). Opcional.
-    if (grupo.nombre) frag.appendChild(crear("h3", "grupo__titulo", grupo.nombre));
+    if (grupo.nombre) {
+      const esEtiqueta = grupo.titulo_estilo === "etiqueta";
+      const clase = (esEtiqueta ? "grupo__etiqueta" : "grupo__titulo") + " " + claseAlineacionTitulo(grupo);
+      frag.appendChild(crear("h3", clase, grupo.nombre));
+    }
     if (grupo.nota) frag.appendChild(crear("p", "grupo__nota", grupo.nota));
-
-    // estilo "lista": renglones centrados y espaciados (carta impresa).
-    const claseItems = grupo.estilo === "lista" ? "items--lista" : null;
 
     if (Array.isArray(grupo.subgrupos) && grupo.subgrupos.length) {
       grupo.subgrupos.forEach((sg) => {
         frag.appendChild(crear("h4", "subgrupo__titulo", sg.nombre));
-        frag.appendChild(renderItems(sg.items || [], claseItems));
+        frag.appendChild(renderItems(sg.items || [], grupo.estilo));
       });
     } else {
-      frag.appendChild(renderItems(grupo.items || [], claseItems));
+      frag.appendChild(renderItems(grupo.items || [], grupo.estilo));
+    }
+
+    // Cierre del grupo (p. ej. "Acompañados de tres piezas de ostion · $330").
+    if (grupo.nota_pie || grupo.precio != null) {
+      const cierre = crear("div", "grupo__cierre");
+      if (grupo.nota_pie) cierre.appendChild(crear("p", "grupo__cierre-nota", grupo.nota_pie));
+      if (grupo.precio != null) cierre.appendChild(crear("p", "grupo__cierre-precio", formatearPrecio(grupo.precio)));
+      frag.appendChild(cierre);
     }
     return frag;
   }
 
   function renderAddons(addons) {
     const bloque = crear("div", "addons");
-    bloque.appendChild(crear("h3", "grupo__titulo", addons.titulo));
+    bloque.appendChild(crear("h3", "grupo__titulo titulo--izq", addons.titulo));
     if (addons.nota) bloque.appendChild(crear("p", "grupo__nota grupo__nota--destacada", addons.nota));
     const ul = crear("ul", "items");
     (addons.items || []).filter(itemVisible).forEach((a) => ul.appendChild(renderAddon(a)));
@@ -201,7 +268,7 @@
     if (seccion.estado === "proximamente") {
       head.appendChild(crear("span", "badge-proximamente", "Próximamente"));
       section.appendChild(head);
-      return section; // sin contenido
+      return section;
     }
 
     if (seccion.subtitulo) {
@@ -209,8 +276,11 @@
     }
     section.appendChild(head);
 
-    (seccion.grupos || []).forEach((g) => {
-      const wrap = crear("div", "grupo" + (g.estilo === "lista" || g.centrado ? " grupo--centrado" : ""));
+    (seccion.grupos || []).filter(grupoVisible).forEach((g) => {
+      const centrado = (g.estilo === "lista" && !g.alineacion) || g.centrado;
+      const clases = ["grupo", claseAlineacion(g.alineacion), centrado ? "grupo--centrado" : ""]
+        .filter(Boolean).join(" ");
+      const wrap = crear("div", clases);
       wrap.appendChild(renderGrupo(g));
       section.appendChild(wrap);
     });

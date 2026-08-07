@@ -1,22 +1,20 @@
 /* ============================================================================
    EL OYSTER CLUB · ESTILOS
-   Identidad de marca: azul #4b76c3 sobre marfil #eef0e6, tinta #121110.
-   Tipografía condensada en mayúsculas para platillos (estilo media carta),
-   serif para subtítulos, lista espaciada para preparaciones.
-   Mobile-first.
+   Diseño "carta digital": fondo azul cielo #8bb8e6, tinta #231f20,
+   nombres condensados con el precio debajo, versalitas espaciadas (Cutive
+   Mono) y alineaciones alternadas. Scroll continuo, como las páginas del
+   PDF unidas. Mobile-first.
    ========================================================================== */
 
 :root {
-  --azul:        #4b76c3;   /* azul de marca (logo, reglas, acentos) */
-  --azul-oscuro: #365283;   /* azul profundo para hovers/pie */
-  --marfil:      #eef0e6;   /* fondo de la carta */
-  --marfil-2:    #f6f7f0;   /* tarjetas / notas */
-  --tinta:       #121110;   /* nombres de platillos, texto principal */
-  --tinta-suave: #55564f;   /* descripciones, notas */
-  --linea:       #c9ccbd;   /* líneas punteadas y bordes suaves */
+  --cielo:       #8bb8e6;   /* fondo azul de la carta */
+  --cielo-claro: #9cc3ec;   /* variante para superficies sutiles */
+  --tinta:       #231f20;   /* texto e ilustraciones */
+  --tinta-suave: #3d3a3b;   /* descripciones largas */
+  --linea:       #231f20;   /* líneas y marcos (misma tinta) */
 
-  --display: "Oswald", "Arial Narrow", sans-serif;          /* condensada, mayúsculas */
-  --serif:   "Cormorant Garamond", Georgia, serif;          /* subtítulos, cursivas */
+  --display: "Oswald", "Arial Narrow", sans-serif;      /* condensada, mayúsculas */
+  --mono:    "Cutive Mono", "Courier New", monospace;   /* versalitas espaciadas */
   --sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --ancho: 640px;
@@ -28,113 +26,95 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--marfil);
+  background: var(--cielo);
   color: var(--tinta);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 64px;
 }
 
-/* --- Cabecera (marfil, logo azul, regla MENÚ como en la media carta) --- */
+/* --- Portada (logo + MENÚ, como la primera página de la carta) ------- */
 .cabecera {
-  background: var(--marfil);
+  min-height: 86svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 2.4rem 0 0;
+  padding: 3rem 1.25rem 2rem;
 }
-.cabecera__inner { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
-.cabecera__logo { margin: 0; }
+.cabecera__inner { max-width: var(--ancho); }
+.cabecera__logo { margin: 0; color: var(--tinta); }
 .cabecera__logo-svg {
-  width: min(78vw, 430px);
+  width: min(64vw, 340px);
   height: auto;
   display: inline-block;
 }
 .cabecera__lema {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
-  color: var(--tinta);
-  margin: 0.9rem 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 2.2rem 0 0;
 }
 .cabecera__costas {
-  font-family: var(--sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--azul);
-  margin: 0 0 1.4rem;
+  opacity: 0.85;
+  margin: 0.9rem 0 0;
 }
 
-/* Regla "MENÚ" con triple línea, tomada de la carta impresa. */
-.regla-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.regla-menu::before {
-  content: "";
-  flex: 0 0 clamp(1.4rem, 7vw, 3rem);
-  height: 10px;
-  border-top: 2px solid var(--azul);
-  border-bottom: 2px solid var(--azul);
-  background: linear-gradient(var(--azul), var(--azul)) center / 100% 2px no-repeat;
-}
-.regla-menu__palabra {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  color: var(--tinta);
-}
-.regla-menu__lineas {
-  flex: 1 1 auto;
-  height: 10px;
-  border-top: 2px solid var(--azul);
-  border-bottom: 2px solid var(--azul);
-  background: linear-gradient(var(--azul), var(--azul)) center / 100% 2px no-repeat;
-}
-
-/* --- Banners --------------------------------------------------------- */
-.banners { max-width: var(--ancho); margin: 0 auto; padding: 0 1rem; }
+/* --- Banners (caja delineada con título sobre el marco) --------------- */
+.banners { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
 .banner {
-  margin: 1rem 0 0;
-  background: var(--azul);
-  color: var(--marfil-2);
-  border-radius: 12px;
-  padding: 0.9rem 1.1rem;
+  position: relative;
+  border: 2px solid var(--linea);
+  border-radius: 18px;
+  padding: 1.5rem 1rem 1.2rem;
   text-align: center;
-  box-shadow: 0 6px 18px rgba(75, 118, 195, 0.25);
+  margin: 2.4rem 0 0;
 }
 .banner__titulo {
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  background: var(--cielo);
+  padding: 0 0.7rem;
+  white-space: nowrap;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: 0.07em;
+  font-size: clamp(0.9rem, 4vw, 1.15rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .banner__texto {
   display: block;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  opacity: 0.95;
-  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-/* --- Navegación (tabs / anclas) -------------------------------------- */
+/* --- Navegación (anclas discretas, versalitas) ------------------------ */
 .nav {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
-  gap: 0.4rem;
+  gap: 1.2rem;
+  justify-content: flex-start;
   overflow-x: auto;
-  padding: 0.6rem 1rem;
-  margin-top: 1rem;
-  background: rgba(238, 240, 230, 0.94);
+  padding: 0.7rem 1.25rem;
+  margin-top: 2rem;
+  background: color-mix(in srgb, var(--cielo) 88%, transparent);
   backdrop-filter: blur(8px);
+  border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -142,120 +122,211 @@ body {
 .nav::-webkit-scrollbar { display: none; }
 .nav__link {
   flex: 0 0 auto;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
+  color: var(--tinta);
   text-decoration: none;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--linea);
-  border-radius: 999px;
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
   white-space: nowrap;
-  transition: all 0.18s ease;
 }
-.nav__link--activo {
-  color: var(--marfil-2);
-  background: var(--azul);
-  border-color: var(--azul);
-}
-.nav__link--proximamente { opacity: 0.55; font-style: italic; }
+.nav__link--activo { border-bottom-color: var(--tinta); }
+.nav__link--proximamente { opacity: 0.55; }
 
 /* --- Contenedor del menú --------------------------------------------- */
-.menu { max-width: var(--ancho); margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+.menu { max-width: var(--ancho); margin: 0 auto; padding: 1rem 1.25rem 2rem; }
 
 /* --- Secciones ------------------------------------------------------- */
-.seccion { padding-top: 1.5rem; margin-top: 1.5rem; }
-.seccion:first-child { margin-top: 0.5rem; }
-.seccion__head { margin-bottom: 1.25rem; }
+.seccion { padding-top: 3.5rem; }
+.seccion__head { margin-bottom: 2rem; text-align: center; }
 .seccion__titulo {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 6vw, 2rem);
-  letter-spacing: 0.06em;
+  font-size: clamp(1.6rem, 6.5vw, 2.1rem);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--tinta);
   margin: 0;
   line-height: 1.1;
-  display: inline-block;
-}
-.seccion__titulo::after {
-  content: "";
-  display: block;
-  width: 52px;
-  height: 8px;
-  border-top: 2px solid var(--azul);
-  border-bottom: 2px solid var(--azul);
-  margin-top: 0.5rem;
 }
 .seccion__subtitulo {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--tinta-suave);
-  margin: 0.6rem 0 0;
-  max-width: 52ch;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0.8rem auto 0;
+  max-width: 46ch;
+  line-height: 1.7;
 }
 .badge-proximamente {
   display: inline-block;
   margin-left: 0.75rem;
   vertical-align: middle;
-  font-family: var(--sans);
-  font-size: 0.68rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--azul);
-  border: 1px solid var(--azul);
+  border: 1px solid var(--linea);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
 }
 
-/* --- Grupos y subgrupos ---------------------------------------------- */
-.grupo { margin-top: 1.75rem; }
+/* --- Grupos ----------------------------------------------------------- */
+.grupo { margin-top: 3.2rem; }
+.grupo:first-of-type { margin-top: 0; }
+
+/* Etiqueta de familia (COCTELERÍA SIGNATURE, RON, VINOS...) */
+.grupo__etiqueta {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin: 0 0 2rem;
+}
+
+/* Título grande (LOS OYSTER SHOTS, CERVEZA, SIN ALCOHOL, CAFÉ...) */
 .grupo__titulo {
   font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.25rem;
-  color: var(--azul);
-  letter-spacing: 0.1em;
-  margin: 0 0 0.15rem;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 6vw, 1.9rem);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  margin: 0 0 0.9rem;
+  line-height: 1.15;
 }
+
+.titulo--centro { text-align: center; }
+.titulo--izq    { text-align: left; }
+.titulo--der    { text-align: right; }
+
 .grupo__nota {
   font-size: 0.82rem;
   color: var(--tinta-suave);
   font-style: italic;
-  margin: 0 0 0.75rem;
+  margin: -0.4rem 0 1rem;
 }
 .grupo__nota--destacada {
-  background: var(--marfil-2);
-  border-left: 3px solid var(--azul);
+  border-left: 3px solid var(--linea);
   padding: 0.6rem 0.8rem;
-  border-radius: 0 8px 8px 0;
   font-style: normal;
 }
 .subgrupo__titulo {
-  font-family: var(--sans);
-  font-weight: 600;
+  font-family: var(--mono);
+  font-weight: 400;
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
-  margin: 1.4rem 0 0.4rem;
+  margin: 1.6rem 0 0.5rem;
 }
 
-/* --- Ítems ----------------------------------------------------------- */
+/* Alineaciones de grupo */
+.grupo--der { text-align: right; }
+.grupo--izq { text-align: left; }
+.grupo--alt .item--display:nth-child(even) { text-align: right; }
+.grupo--centrado { text-align: center; }
+
+/* Cierre de grupo (nota + precio, estilo lista espaciada) */
+.grupo__cierre { margin-top: 0.1rem; }
+.grupo__cierre-nota,
+.grupo__cierre-precio {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.15rem;
+  line-height: 1.8;
+}
+
+/* --- Ítems ------------------------------------------------------------ */
 .items { list-style: none; margin: 0; padding: 0; }
-.item { padding: 0.75rem 0; border-bottom: 1px dashed var(--linea); }
-.item:last-child { border-bottom: none; }
+
+/* Estilo "display": nombre grande + descripción + precio debajo -------- */
+.item--display { margin-bottom: 2rem; }
+.item--display:last-child { margin-bottom: 0; }
+.display__nombre {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 5.6vw, 1.75rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.display__desc {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  margin: 0.3rem 0 0;
+}
+.display__precio {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  margin-top: 0.35rem;
+}
+
+/* Estilo "leader": renglón compacto con línea corrida hasta el precio -- */
+.item--leader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  padding: 0.28rem 0;
+}
+.leader__nombre {
+  flex: 0 1 auto;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.leader__linea {
+  flex: 1 1 auto;
+  border-bottom: 1.5px solid var(--linea);
+  transform: translateY(-4px);
+  min-width: 1.5rem;
+}
+.leader__precio {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* Estilo "lista": renglones espaciados sin precio ----------------------- */
+.items--lista .item { border-bottom: none; padding: 0.16rem 0; }
+.items--lista .item__nombre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  font-weight: 400;
+}
+.grupo--centrado .items--lista .item { text-align: center; }
+.grupo--centrado .items--lista .item .item__head { justify-content: center; }
+.grupo--izq .items--lista .item { text-align: left; }
+.grupo--izq .items--lista .item .item__head { justify-content: flex-start; }
+
+/* Renglón clásico (secciones de comida) --------------------------------- */
+.item { padding: 0.75rem 0; }
+.items:not(.items--lista) > .item:not(.item--display):not(.item--leader) {
+  border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 35%, transparent);
+}
+.items:not(.items--lista) > .item:last-child { border-bottom: none; }
 
 .item__head { display: flex; align-items: baseline; gap: 0.35rem; }
 .item__nombre-wrap { flex: 0 1 auto; min-width: 0; }
 .item__nombre {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--tinta);
@@ -263,33 +334,29 @@ body {
 .item__detalle {
   display: inline-block;
   margin-left: 0.4rem;
-  font-family: var(--sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
   white-space: nowrap;
 }
 .item__puntos {
   flex: 1 1 auto;
-  border-bottom: 1px dotted var(--linea);
+  border-bottom: 1px dotted color-mix(in srgb, var(--tinta) 55%, transparent);
   transform: translateY(-3px);
   min-width: 1rem;
 }
 .item__precio {
   flex: 0 0 auto;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.05rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--azul);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
-.item__precio--addon { color: var(--azul-oscuro); }
 
 .item__desc {
   margin: 0.3rem 0 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--tinta-suave);
   line-height: 1.45;
   max-width: 60ch;
@@ -302,87 +369,69 @@ body {
   margin-top: 0.4rem;
 }
 .item__origen {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--azul);
-  font-weight: 600;
 }
 
-/* --- Ítems sin precio (carta del día, estilo media carta impresa) ---- */
-.item--sinprecio { border-bottom: none; text-align: center; padding: 0.55rem 0; }
+/* Ítems sin precio (carta impresa, centrados) --------------------------- */
+.item--sinprecio { border-bottom: none !important; text-align: center; padding: 0.55rem 0; }
 .item--sinprecio .item__head { justify-content: center; }
 .item--sinprecio .item__puntos { display: none; }
-.item--sinprecio .item__nombre {
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
-}
+.item--sinprecio .item__nombre { font-size: 1.3rem; letter-spacing: 0.07em; }
 .item--sinprecio .item__desc { margin-left: auto; margin-right: auto; }
 .item--sinprecio .item__pie { justify-content: center; }
 
-/* Lista espaciada (p. ej. preparaciones de ostiones del especial) ------ */
-.items--lista .item { border-bottom: none; padding: 0.18rem 0; text-align: center; }
-.items--lista .item__head { justify-content: center; }
-.items--lista .item__puntos { display: none; }
-.items--lista .item__nombre {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--tinta);
-}
-
-/* Grupos centrados (secciones tipo carta impresa, sin precios) --------- */
-.grupo--centrado { text-align: center; }
-.grupo--centrado .grupo__titulo { display: block; color: var(--tinta); font-weight: 600; }
-
-/* --- Etiquetas ------------------------------------------------------- */
+/* --- Etiquetas (crudo / picante / etc.) -------------------------------- */
 .etiquetas { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .etiqueta {
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.15rem 0.5rem;
+  padding: 0.12rem 0.5rem;
   border-radius: 999px;
-  border: 1px solid currentColor;
-  font-weight: 600;
+  border: 1px solid var(--linea);
 }
-.etiqueta--crudo           { color: var(--azul); }
-.etiqueta--para-compartir  { color: var(--azul-oscuro); }
-.etiqueta--picante         { color: #b0552f; }
-.etiqueta--sin-alcohol     { color: #5a7d4a; }
 
-/* --- Add-ons --------------------------------------------------------- */
+/* --- Add-ons ----------------------------------------------------------- */
 .addons { margin-top: 0.5rem; }
 .item--addon .item__nombre { font-size: 0.98rem; }
 
-/* --- Pie de página --------------------------------------------------- */
+/* --- Pie de página (aviso legal + contraportada) ----------------------- */
 .pie {
-  background: var(--azul);
-  color: var(--marfil-2);
-  padding: 2rem 1.25rem 2.5rem;
   text-align: center;
-  margin-top: 1.5rem;
+  padding: 4rem 1.25rem 0;
 }
 .pie__aviso {
-  max-width: var(--ancho);
+  max-width: 52ch;
   margin: 0 auto;
-  font-size: 0.76rem;
-  line-height: 1.6;
-  opacity: 0.95;
-}
-.pie__firma {
-  font-family: var(--display);
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  color: var(--marfil);
-  margin: 1.25rem 0 0;
+  line-height: 1.9;
+}
+.pie__contraportada {
+  min-height: 55svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  color: var(--tinta);
+}
+.pie__contraportada img { width: min(52vw, 280px); height: auto; }
+.pie__firma {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 0;
 }
 
-/* --- Accesibilidad ---------------------------------------------------- */
+/* --- Accesibilidad ----------------------------------------------------- */
 .visualmente-oculto {
   position: absolute;
   width: 1px; height: 1px;
@@ -394,11 +443,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .nav__link { transition: none; }
 }
 
-/* --- Escritorio: se mantiene angosto y centrado, como una carta ------ */
+/* --- Escritorio: columna angosta centrada, como la carta --------------- */
 @media (min-width: 720px) {
-  .menu { padding-top: 2.5rem; }
-  .seccion { padding-top: 2rem; }
+  .menu { padding-top: 1.5rem; }
 }
